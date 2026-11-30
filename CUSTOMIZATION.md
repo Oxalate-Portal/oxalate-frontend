@@ -212,8 +212,12 @@ branding files to its `site-files/` subdirectory:
 └── ...
 ```
 
-Use `templates/nginx.conf.j2` as the NGINX template. It already serves
-`runtime-config.js` with `Cache-Control: no-store`, ensuring configuration changes are not held in a browser or proxy cache.
+Use `templates/nginx.conf.j2` as the NGINX template. It serves
+`index.html` with `Cache-Control: no-store, no-cache, must-revalidate,
+proxy-revalidate, max-age=0` so browsers revalidate the SPA entrypoint after
+deployments. It also serves `runtime-config.js` with `Cache-Control: no-store`,
+ensuring configuration changes are not held in a browser or proxy cache.
+Fingerprint-based JavaScript and CSS assets remain cacheable.
 
 ## 7. Understand build-time environment defaults
 
