@@ -12,6 +12,11 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
+    location = /index.html {
+        root /usr/share/nginx/html;
+        add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0" always;
+    }
+
     location = /runtime-config.js {
         root /usr/share/nginx/html;
         add_header Cache-Control "no-store";
